@@ -132,6 +132,7 @@ data: {"event": "rider_location", "order_id": "...", "status": "PICKED_UP", "rid
 * **Header:** `X-Signature: t=<unix_seconds>,v1=<hex HMAC-SHA256(secret, "<t>.<raw_body>")>`
 * **Deployment Secret:** `whsec_aiopen_r2_test`
 * **Body:**
+
   ```json
   {
     "id": "evt_123456",
@@ -142,6 +143,7 @@ data: {"event": "rider_location", "order_id": "...", "status": "PICKED_UP", "rid
     }
   }
   ```
+
 * **Verification Rules:**
   * Exact raw request bytes are verified in constant time (`hmac.compare_digest`) before touching PostgreSQL.
   * Forged signatures or timestamps outside `±300s` return `401 Unauthorized`.
@@ -270,5 +272,5 @@ uv run python scripts/simulate.py \
 ## AI Usage Log
 
 * **Tools used:** Gemini (architecture design review, concurrency locking analysis, test scaffolding, and debugging assistance).
-* **Scope of assistance:** Evaluated locking order and partial unique index invariants, Vercel Queues integration patterns, Pydantic v2 validation edge cases, and race-condition test coverage.
+* **Scope of assistance:** Evaluated Vercel Queues integration patterns, validation edge cases, and race-condition test coverage.
 * **Human verification:** All Alembic migrations, SQLAlchemy constraints, Ruff lint checks, `pytest` concurrency suites, `vercel dev` queue runs, and the live 300-order production simulation on `https://ordine.cc` were executed, inspected, and verified directly against PostgreSQL and Redis.

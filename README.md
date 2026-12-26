@@ -2,7 +2,6 @@
 
 High-concurrency food delivery order dispatch, 5-second rider location ingestion, live SSE tracking with dynamic ETA, signed payment webhooks, and grounded AI support.
 
-* **Live API:** https://ordine.cc
 * **OpenAPI Docs:** https://ordine.cc/docs
 * **Health Check:** https://ordine.cc/health
 * **Architecture & Trade-Offs:** [ARCHITECTURE.md](./ARCHITECTURE.md)

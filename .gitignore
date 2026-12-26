@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+.vercel
+
+# Local env overrides (e.g., `vercel env pull`)
+.env.local
+.env.*.local
+
+# Local scratch & test logs
+test_log
+codebase_dump.txt
